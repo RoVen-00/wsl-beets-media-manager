@@ -1,0 +1,28 @@
+directory: /music
+library: /config/musiclibrary.db
+import:
+    move: yes                  # Mueve el archivo de la carpeta de entrada a la final
+    write: yes                 # Escribe los metadatos en el archivo
+    copy: no                   # No duplica archivos, ahorramos espacio
+    resume: ask
+    incremental: no           # no activar importacion incremental
+
+plugins: fetchart embedart lastgenre scrub mbsync edit info duplicates
+
+# Configuración estética y técnica de las carátulas
+embedart:
+    auto: yes
+
+fetchart:
+    auto: yes
+    sources: filesystem coverart albumart amazon google
+
+# Cómo se verán tus carpetas al final
+paths:
+    default: %asciify{$albumartist/$album%aunique{}/$track - $title}
+    singleton: %asciify{$artist/Singles/$title}
+    comp: %asciify{Compilations/$album%aunique{}/$track - $title}
+
+# Limpieza de etiquetas basura que a veces trae YouTube
+scrub:
+    auto: yes
